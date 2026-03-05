@@ -1,0 +1,12 @@
+{
+    "id": "ashleyst-singleregion.documents.azure.com_changefeed-estimator_data..2",
+    "_etag": "\"0100baf0-0000-0800-0000-69a8c5560000\"",
+    "LeaseToken": "2",
+    "ContinuationToken": "\"248\"",
+    "timestamp": "2026-03-04T23:50:46.219570110Z",
+    "Owner": "java-ashleyst-omegaprime",
+    "_rid": "5jBSAKD6NqgELTEBAAAAAA==",
+    "_self": "dbs/5jBSAA==/colls/5jBSAKD6Nqg=/docs/5jBSAKD6NqgELTEBAAAAAA==/",
+    "_attachments": "attachments/",
+    "_ts": 1772668246
+}

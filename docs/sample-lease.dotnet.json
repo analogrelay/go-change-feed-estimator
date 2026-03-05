@@ -1,0 +1,21 @@
+{
+    "id": "dotnet-ashleyst-omegaprimeashleyst-singleregion.documents.azure.com_5jBSAA==_5jBSAL8xJxo=..6",
+    "version": 0,
+    "_etag": "\"08000b63-0000-0800-0000-69a8c6640000\"",
+    "LeaseToken": "6",
+    "FeedRange": {
+        "Range": {
+            "min": "36DB6DB6DB6DB6DB6DB6DB6DB6DB6DB6",
+            "max": "FF"
+        }
+    },
+    "Owner": "dotnet-ashleyst-omegaprime",
+    "ContinuationToken": "\"511\"",
+    "properties": {},
+    "timestamp": "2026-03-04T23:55:16.5233511Z",
+    "Mode": "Incremental Feed",
+    "_rid": "<redacted>"
+    "_self": "<redacted>"
+    "_attachments": "attachments/",
+    "_ts": 1772668516
+}
