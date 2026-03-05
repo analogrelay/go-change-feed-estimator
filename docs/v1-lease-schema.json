@@ -1,0 +1,108 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/analogrelay/go-change-feed-estimator/docs/v1-lease-schema.json",
+    "title": "Change Feed Lease Document v1",
+    "description": "Unified lease document format for Azure Cosmos DB Change Feed Processors. Retains legacy field names (LeaseToken, ContinuationToken, Owner) for backward compatibility with existing .NET and Java SDKs, while adding explicit PartitionKeyRangeId and LSN fields.",
+    "type": "object",
+    "required": [
+        "id",
+        "version",
+        "PartitionKeyRangeId",
+        "LSN",
+        "LeaseToken",
+        "ContinuationToken",
+        "Owner",
+        "timestamp"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "Unique identifier for the lease document within the lease container."
+        },
+        "version": {
+            "type": "integer",
+            "const": 1,
+            "description": "Schema version. Always 1 for this format."
+        },
+        "PartitionKeyRangeId": {
+            "type": "string",
+            "description": "The Cosmos DB physical partition key range ID this lease covers."
+        },
+        "LSN": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The Log Sequence Number up to which the processor has consumed."
+        },
+        "LeaseToken": {
+            "type": "string",
+            "description": "Partition key range ID. Must equal PartitionKeyRangeId. Retained for backward compatibility with existing SDKs."
+        },
+        "ContinuationToken": {
+            "type": "string",
+            "description": "Opaque continuation token (quoted LSN string). Must be consistent with LSN. Retained for backward compatibility with existing SDKs."
+        },
+        "Owner": {
+            "type": "string",
+            "description": "The processor instance name that currently owns this lease. Empty string if unowned."
+        },
+        "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp of the last lease update."
+        },
+        "FeedRange": {
+            "type": "object",
+            "description": "The effective hash range for this partition. Structure matches existing .NET SDK format.",
+            "properties": {
+                "Range": {
+                    "type": "object",
+                    "properties": {
+                        "min": {
+                            "type": "string",
+                            "description": "Minimum hash value (inclusive)."
+                        },
+                        "max": {
+                            "type": "string",
+                            "description": "Maximum hash value (exclusive)."
+                        }
+                    },
+                    "required": ["min", "max"],
+                    "additionalProperties": false
+                }
+            },
+            "required": ["Range"],
+            "additionalProperties": false
+        },
+        "Mode": {
+            "type": "string",
+            "enum": ["LatestVersion", "AllVersionsAndDeletes"],
+            "description": "The change feed mode."
+        },
+        "Properties": {
+            "type": "object",
+            "description": "User-defined custom properties attached to the lease.",
+            "additionalProperties": true
+        },
+        "_etag": {
+            "type": "string",
+            "description": "Cosmos DB entity tag for optimistic concurrency."
+        },
+        "_rid": {
+            "type": "string",
+            "description": "Cosmos DB resource ID."
+        },
+        "_self": {
+            "type": "string",
+            "description": "Cosmos DB self-link."
+        },
+        "_attachments": {
+            "type": "string",
+            "description": "Cosmos DB attachments link."
+        },
+        "_ts": {
+            "type": "integer",
+            "description": "Cosmos DB last modified timestamp (Unix epoch seconds)."
+        }
+    },
+    "additionalProperties": false
+}
